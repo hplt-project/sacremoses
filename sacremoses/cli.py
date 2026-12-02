@@ -95,10 +95,17 @@ def parallel_or_not(iterator, func, processes, quiet):
 )
 @click.option(
     "--xml-escape",
-    "-x",
+    "xml_escape",
+    flag_value=True,
     default=True,
-    is_flag=True,
-    help="Escape special characters for XML.",
+    hidden=True,
+)
+@click.option(
+    "--no-xml-escape",
+    "-x",
+    "xml_escape",
+    flag_value=False,
+    help="Do not escape special characters for XML.",
 )
 @click.option(
     "--protected-patterns",

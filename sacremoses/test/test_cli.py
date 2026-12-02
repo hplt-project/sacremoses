@@ -126,6 +126,21 @@ class TestCliTokenize(CliTestCase):
     def test_tokenize_escapes_xml_by_default(self):
         self.assertEqual(self.lines(["tokenize"], "a & b\n"), ["a &amp; b"])
 
+    def test_tokenize_no_xml_escape_flag(self):
+        self.assertEqual(self.lines(["tokenize", "-x"], "a & b\n"), ["a & b"])
+        self.assertEqual(
+            self.lines(["tokenize", "--no-xml-escape"], "a & b\n"), ["a & b"]
+        )
+        self.assertEqual(
+            self.lines(["tokenize", "--xml-escape"], "a & b\n"), ["a &amp; b"]
+        )
+
+    def test_tokenize_help_documents_no_xml_escape(self):
+        result = self.runner.invoke(cli, ["tokenize", "--help"])
+        self.assertEqual(result.exit_code, 0)
+        self.assertIn("--no-xml-escape", result.stdout)
+        self.assertNotIn("-x, --xml-escape", result.stdout)
+
     def test_tokenize_aggressive_dash_splits(self):
         # The dash is split out and, XML escaping being on, written as `@-@`.
         self.assertEqual(

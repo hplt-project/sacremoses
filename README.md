@@ -139,7 +139,7 @@ Usage: sacremoses tokenize [OPTIONS]
 
 Options:
   -a, --aggressive-dash-splits   Triggers dash split rules.
-  -x, --xml-escape               Escape special characters for XML.
+  -x, --no-xml-escape            Do not escape special characters for XML.
   -p, --protected-patterns TEXT  Specify file with patters to be protected in
                                  tokenisation. Special values: :basic: :web:
   -c, --custom-nb-prefixes TEXT  Specify a custom non-breaking prefixes file,
