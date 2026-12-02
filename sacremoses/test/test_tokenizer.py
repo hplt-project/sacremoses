@@ -241,6 +241,12 @@ class TestTokenzier(unittest.TestCase):
         ]
         self.assertEqual(moses.tokenize(text), expected_tokens)
 
+    def test_chinese_full_stop_tokenization(self):
+        moses = MosesTokenizer(lang="zh")
+        text = "（掌声）这个是，盛装舞步。"
+        expected_tokens = ["（", "掌声", "）", "这个是", "，", "盛装舞步", "。"]
+        self.assertEqual(moses.tokenize(text), expected_tokens)
+
 
 class TestDetokenizer(unittest.TestCase):
     def test_moses_detokenize(self):

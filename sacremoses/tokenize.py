@@ -342,6 +342,10 @@ class MosesTokenizer(object):
                 cjk_chars += str("".join(perluniprops.chars("Hiragana")))
                 cjk_chars += str("".join(perluniprops.chars("Katakana")))
                 cjk_chars += str("".join(perluniprops.chars("Han")))
+            # Script properties include Script_Extensions punctuation (e.g. "。"),
+            # which must stay outside IsAlpha/IsAlnum so PAD_NOT_ISALNUM splits it.
+            cjk_punctuation = set(perluniprops.chars("Punctuation"))
+            cjk_chars = "".join(c for c in cjk_chars if c not in cjk_punctuation)
             self.IsAlpha += cjk_chars
             self.IsAlnum += cjk_chars
             # Overwrite the alnum regexes.
