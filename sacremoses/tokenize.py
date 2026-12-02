@@ -743,7 +743,7 @@ class MosesDetokenizer(object):
 
     IS_PUNCT = re.compile(r"^[\,\.\?\!\:\;\\\%\}\]\)]+$")
 
-    IS_OPEN_QUOTE = re.compile(r"""^[\'\"„“`]+$""")
+    IS_OPEN_QUOTE = re.compile(r"""^[\'\"„“”`]+$""")
 
     def __init__(self, lang="en"):
         super(MosesDetokenizer, self).__init__()

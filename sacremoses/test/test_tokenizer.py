@@ -346,3 +346,10 @@ class TestDetokenizer(unittest.TestCase):
             ".",
         ]
         assert detokenizer.detokenize(tokenizer.tokenize(text)) == text
+
+    def test_detokenize_curly_double_quotes(self):
+        mt = MosesTokenizer()
+        md = MosesDetokenizer()
+        text = "“See what you have done!” she screamed. “In a minute I shall melt away.”"
+        tokens = mt.tokenize(text)
+        self.assertEqual(md.detokenize(tokens), text)
