@@ -819,10 +819,8 @@ class MosesDetokenizer(object):
             elif (
                 self.lang == "cs"
                 and i > 1
-                and re.search(
-                    r"^[0-9]+$", tokens[-2]
-                )  # If the previous previous token is a number.
-                and re.search(r"^[.,]$", tokens[-1])  # If previous token is a dot.
+                and re.search(r"^[0-9]+$", tokens[i - 2])
+                and re.search(r"^[.,]$", tokens[i - 1])
                 and re.search(r"^[0-9]+$", token)
             ):  # If the current token is a number.
                 # In Czech, left-shift floats that are decimal numbers.
