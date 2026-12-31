@@ -243,6 +243,22 @@ class TestTokenzier(unittest.TestCase):
 
 
 class TestDetokenizer(unittest.TestCase):
+    def test_czech_decimals(self):
+        detok = MosesDetokenizer(lang="cs")
+        tokens = ["Cena", "je", "12", ",", "50", "Kč", "."]
+        self.assertEqual(detok.detokenize(tokens), "Cena je 12,50 Kč.")
+        self.assertEqual(
+            detok.detokenize(["3", ".", "14"], return_str=False), ["3.14"]
+        )
+        self.assertEqual(
+            MosesDetokenizer(lang="en").detokenize(tokens), "Cena je 12, 50 Kč."
+        )
+
+    def test_czech_final_number_does_not_join_unrelated_numbers(self):
+        detok = MosesDetokenizer(lang="cs")
+        tokens = ["Máme", "tu", "5", "a", "6", "."]
+        self.assertEqual(detok.detokenize(tokens), "Máme tu 5 a 6.")
+
     def test_moses_detokenize(self):
         mt = MosesTokenizer()
         md = MosesDetokenizer()
